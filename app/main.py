@@ -1,5 +1,10 @@
 from contextlib import asynccontextmanager
 from pathlib import Path
+import sys
+
+BASE_DIR = Path(__file__).resolve().parent.parent
+if str(BASE_DIR) not in sys.path:
+    sys.path.insert(0, str(BASE_DIR))
 
 from fastapi import Depends, FastAPI, HTTPException, Request
 from fastapi.responses import RedirectResponse
@@ -18,9 +23,6 @@ from app.api.result_routes import router as result_router
 from app.database.connection import get_db
 from app.database.db_setup import init_db
 from app.services.auth_service import get_session
-
-BASE_DIR = Path(__file__).resolve().parent.parent
-
 
 @asynccontextmanager
 async def lifespan(_: FastAPI):
