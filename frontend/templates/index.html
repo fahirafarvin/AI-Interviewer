@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101523">
+  <title>Interview Practice | Mock interview studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css">
+  <link rel="stylesheet" href="/static/video.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="Interview Practice home"><span class="brand-icon">✳</span><span>interview<span class="brand-light">lab</span></span></a>
+    <div class="top-note"><span class="status-dot"></span> Your private practice space <button class="sign-out-button" id="sign-out-button" type="button">Sign out</button></div>
+  </header>
+  <main id="app">
+    <section class="hero screen active" id="welcome">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="eyebrow-line"></span> YOUR NEXT OPPORTUNITY STARTS HERE</div>
+        <h1>Show up ready<br>for <span>what’s next.</span></h1>
+        <p class="hero-description">A thoughtful practice interview, built around your experience and the role you want.</p>
+        <button class="button button-primary button-large" id="start-button">Start your interview <span aria-hidden="true">→</span></button>
+        <div class="trust-row"><span>✦</span> Practice at your pace <i></i> Useful feedback <i></i> Your data stays yours</div>
+      </div>
+      <div class="hero-visual" aria-hidden="true">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <div class="visual-card">
+          <div class="visual-head"><span class="avatar-icon">✳</span><span><b>Practice session</b><small>Personalized for you</small></span><span class="live-pill">READY</span></div>
+          <div class="visual-question"><span class="question-label">A QUESTION FOR YOU</span><p>Tell me about a project you’re proud of. What was your role, and what did you learn?</p></div>
+          <div class="visual-footer"><span class="sound-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span>Take a moment. You’ve got this.</span></div>
+        </div>
+        <div class="float-card float-top"><span class="float-check">✓</span><span><b>Made for your goals</b><small>Your role. Your experience.</small></span></div>
+        <div class="float-card float-bottom"><span class="float-spark">✦</span><span><b>Feedback that helps</b><small>Clear, kind, actionable.</small></span></div>
+      </div>
+      <div class="hero-bottom"><span>HOW IT WORKS</span><div><b>01</b> Share your resume <span>—</span> <b>02</b> Have a conversation <span>—</span> <b>03</b> Get feedback</div></div>
+    </section>
+
+    <section class="screen flow-screen" id="details">
+      <div class="flow-heading"><div class="eyebrow"><span class="eyebrow-line"></span> LET’S GET TO KNOW YOU</div><h2>Start with the basics.</h2><p>A little context helps us make your practice feel more like the real thing.</p></div>
+      <form id="details-form" class="form-card">
+        <label for="candidate-name">What should we call you?</label><input id="candidate-name" name="candidate_name" autocomplete="given-name" placeholder="Your name" maxlength="120" required>
+        <label for="target-role">What role are you preparing for?</label><input id="target-role" name="target_role" placeholder="e.g. Product Designer, Python Developer" maxlength="160" required>
+        <div class="privacy-note"><span>◈</span> Your information is only used to personalize this practice session.</div>
+        <button class="button button-primary full-button" type="submit">Continue <span>→</span></button>
+      </form>
+    </section>
+
+    <section class="screen flow-screen" id="resume">
+      <div class="step-indicator"><span class="step-active">01</span> <i></i> <span>02</span> <i></i> <span>03</span></div>
+      <div class="flow-heading"><div class="eyebrow"><span class="eyebrow-line"></span> YOUR EXPERIENCE</div><h2>Bring your story in.</h2><p>Share your resume so we can ask questions that connect to the work you’ve actually done.</p></div>
+      <form id="resume-form" class="form-card">
+        <label class="upload-zone" for="resume-file"><span class="upload-icon">↑</span><b>Drop your resume here, or <u>browse</u></b><small>PDF only · Up to 5 MB · Text-based PDFs</small><input type="file" id="resume-file" name="file" accept="application/pdf,.pdf" required></label>
+        <div id="selected-file" class="selected-file" hidden></div>
+        <div class="privacy-note"><span>◈</span> Your PDF is processed privately and isn’t made public.</div>
+        <button class="button button-primary full-button" type="submit">Upload &amp; analyze <span>→</span></button>
+      </form>
+      <p class="privacy-consent">By continuing, you consent to your resume being processed by our AI provider to prepare your practice questions.</p>
+    </section>
+
+    <section class="screen flow-screen wide-screen" id="summary">
+      <div class="step-indicator"><span class="step-done">01 ✓</span> <i></i> <span class="step-active">02</span> <i></i> <span>03</span></div>
+      <div class="flow-heading"><div class="eyebrow"><span class="eyebrow-line"></span> A FIRST LOOK</div><h2>Your experience, understood.</h2><p>Here’s what we picked up from your resume. We’ll use this to ground your interview in your own story.</p></div>
+      <div id="summary-content" class="summary-card"></div>
+      <p class="privacy-consent">Something look off? Your interview questions will still be based only on what’s in your resume.</p>
+      <button class="button button-primary full-button" id="summary-continue">That looks right <span>→</span></button>
+    </section>
+
+    <section class="screen flow-screen wide-screen" id="mode">
+      <div class="step-indicator"><span class="step-done">01 ✓</span> <i></i> <span class="step-done">02 ✓</span> <i></i> <span class="step-active">03</span></div>
+      <div class="flow-heading"><div class="eyebrow"><span class="eyebrow-line"></span> MAKE YOURSELF COMFORTABLE</div><h2>How would you like to practice?</h2><p>Choose the format that works for you. There’s no wrong way to get ready.</p></div>
+      <div class="mode-grid">
+        <button class="mode-card" data-mode="text"><span class="mode-symbol">⌘</span><span class="mode-tag">EASY TO START</span><b>Text interview</b><small>A relaxed chat, one question at a time. Think, type, and take your time.</small><span class="mode-arrow">→</span></button>
+        <button class="mode-card" data-mode="video"><span class="mode-symbol">◉</span><span class="mode-tag">FACE-TO-FACE PRACTICE</span><b>Video interview</b><small>Practice with a hosted AI avatar. Free sessions are limited by Beyond Presence.</small><span class="mode-arrow">→</span></button>
+      </div>
+      <div class="video-note">Hosted video works on the free plan, subject to its usage limits. The app does not record video.</div>
+    </section>
+
+    <section class="screen chat-screen" id="interview">
+      <div class="chat-top"><div><div class="eyebrow"><span class="eyebrow-line"></span> YOUR PRACTICE SESSION</div><h2>One question at a time.</h2></div><div class="progress-label" id="progress-label">QUESTION 1 OF 8</div></div>
+      <div class="progress-track"><div id="progress-bar"></div></div>
+      <div class="chat-panel"><div class="interviewer-label"><span class="small-avatar">✳</span><span><b>Your interviewer</b><small>Here to help you practice</small></span></div><div id="chat-history" class="chat-history" aria-live="polite"></div></div>
+      <form id="answer-form" class="answer-form"><label for="answer-input" class="sr-only">Your answer</label><textarea id="answer-input" placeholder="Take a breath, then share what you’re thinking…" rows="4" maxlength="12000" required></textarea><div class="answer-bottom"><span>There’s no rush. Answer in your own words.</span><button class="button button-primary" type="submit">Send answer <span>↑</span></button></div></form>
+      <button class="end-link" id="end-interview">Finish interview early</button>
+    </section>
+
+    <section class="screen video-screen" id="video-interview">
+      <div class="video-header">
+        <div><div class="eyebrow"><span class="eyebrow-line"></span> YOUR VIDEO PRACTICE</div><h2>Make yourself comfortable.</h2></div>
+        <div class="video-live-status" id="video-status"><i></i><span>Preparing your room…</span></div>
+      </div>
+      <div class="video-progress"><span id="video-progress-label">Getting your interview ready</span><div class="progress-track"><div id="video-progress-bar"></div></div></div>
+      <div class="hosted-video-wrap">
+        <div class="avatar-placeholder" id="hosted-video-placeholder"><span>✳</span><b>Your interviewer is joining</b><small>This can take a few moments.</small></div>
+        <iframe id="hosted-video-frame" title="Beyond Presence AI interview" allow="camera; microphone; fullscreen; autoplay" hidden></iframe>
+      </div>
+      <div class="video-toolbar hosted-video-actions">
+        <button type="button" class="button button-secondary" id="video-to-text">Continue this interview in text</button>
+        <button type="button" class="button button-primary finish-video" id="finish-video">Finish interview and get feedback</button>
+      </div>
+      <div class="video-footnote">Join and end the call in the hosted player above, then finish here to sync your transcript and get feedback. Beyond Presence processes the call and transcript; this app does not record video. Free sessions may be limited to 3 minutes.</div>
+      <div class="video-error" id="video-error" role="status" hidden></div>
+      <div class="video-recovery">
+        <button type="button" class="button button-secondary" id="retry-video" hidden>Reconnect video</button>
+      </div>
+    </section>
+
+    <section class="screen flow-screen wide-screen" id="results">
+      <div class="results-kicker"><span class="result-spark">✳</span><div class="eyebrow"><span class="eyebrow-line"></span> SESSION COMPLETE</div></div>
+      <div id="results-content"></div>
+      <button class="button button-primary full-button" id="start-again">Start another practice <span>→</span></button>
+      <button class="delete-link" id="delete-session">Delete this session and its data</button>
+    </section>
+  </main>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <footer><span>interview<span class="brand-light">lab</span></span><span>Practice guidance, not a prediction of hiring outcomes.</span></footer>
+  <script src="/static/app.js" defer></script>
+</body>
+</html>

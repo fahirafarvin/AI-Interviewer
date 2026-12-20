@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f9fc">
+  <title>Create account | InterviewLab</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/auth.css">
+</head>
+<body>
+  <header class="site-header auth-header">
+    <a class="brand" href="/" aria-label="InterviewLab home"><span class="brand-icon">✳</span>interview<span class="brand-light">lab</span></a>
+    <a class="nav-link" href="/login">Already a member? <span>Log in →</span></a>
+  </header>
+  <main class="auth-main signup-main">
+    <a class="back-link" href="/">← <span>Back to home</span></a>
+    <section class="auth-card">
+      <div class="auth-symbol">✳</div>
+      <div class="eyebrow centered">YOUR NEXT STEP STARTS HERE</div>
+      <h1>Create your account.</h1>
+      <p class="auth-intro">A few details, then your next great practice session.</p>
+      <form class="auth-form" id="signup-form">
+        <label for="name">Your name</label>
+        <input id="name" name="name" type="text" autocomplete="name" placeholder="What should we call you?" maxlength="120" required>
+        <label for="email">Email address</label>
+        <input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" maxlength="254" required>
+        <label for="password">Create a password</label>
+        <input id="password" name="password" type="password" autocomplete="new-password" placeholder="At least 8 characters" minlength="8" maxlength="128" required>
+        <label for="confirm-password">Confirm password</label>
+        <input id="confirm-password" name="confirm_password" type="password" autocomplete="new-password" placeholder="Enter your password again" minlength="8" maxlength="128" required>
+        <p class="form-error" id="form-error" role="alert" hidden></p>
+        <button class="button button-primary auth-submit" type="submit">Create account <span>→</span></button>
+      </form>
+      <p class="auth-switch">Already have an account? <a href="/login">Log in</a></p>
+    </section>
+    <p class="auth-footnote"><span>◈</span> Your practice space is private and secure.</p>
+  </main>
+  <footer class="site-footer"><span>interview<span class="brand-light">lab</span></span><span>Practice guidance, not a prediction of hiring outcomes.</span></footer>
+  <div class="auth-message" role="status" aria-live="polite"></div>
+  <script src="/static/auth.js" defer></script>
+</body>
+</html>
