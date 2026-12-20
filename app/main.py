@@ -35,6 +35,11 @@ app.mount("/static", StaticFiles(directory=BASE_DIR / "frontend" / "static"), na
 templates = Jinja2Templates(directory=BASE_DIR / "frontend" / "templates")
 
 
+@app.get("/_stcore/health", include_in_schema=False)
+def streamlit_health():
+    return {"status": "ok"}
+
+
 @app.get("/", include_in_schema=False)
 def home(request: Request):
     return templates.TemplateResponse(request=request, name="landing.html", context={})

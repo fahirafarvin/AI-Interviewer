@@ -18,6 +18,12 @@ def test_homepage_serves_frontend(client: TestClient):
     assert "Show up ready" in response.text
 
 
+def test_streamlit_health_check_returns_ok(client: TestClient):
+    response = client.get("/_stcore/health")
+    assert response.status_code == 200
+    assert response.json() == {"status": "ok"}
+
+
 def test_interview_api_and_practice_page_require_access(client: TestClient):
     client.cookies.clear()
     assert client.post("/api/interviews", json={"candidate_name": "Alex", "target_role": "Engineer"}).status_code == 401
